@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card"><div class="card-body">
+<h4>#{{ ticket.id }} - {{ ticket.subject }}</h4>
+<p><b>By:</b> {{ ticket.creator_name }} | <b>Category:</b> {{ ticket.category }} | <b>Priority:</b> {{ ticket.priority }}</p>
+<p><b>Status:</b> {{ ticket.status }} | <b>Assigned To:</b> {{ ticket.staff_name or 'Not Assigned' }} | <b>Date:</b> {{ ticket.created_at }}</p>
+<p><b>Description:</b><br>{{ ticket.description }}</p>
+<p><b>Resolution:</b><br>{{ ticket.resolution or 'Not resolved yet' }}</p>
+{% if session['role'] in ['staff','admin'] %}
+<hr><h5>Update Ticket</h5>
+<form method="POST">
+<select name="status" class="form-control mb-2">
+<option {% if ticket.status=='Open' %}selected{% endif %}>Open</option>
+<option {% if ticket.status=='In Progress' %}selected{% endif %}>In Progress</option>
+<option {% if ticket.status=='Resolved' %}selected{% endif %}>Resolved</option>
+<option {% if ticket.status=='Closed' %}selected{% endif %}>Closed</option>
+</select>
+{% if session['role']=='admin' %}
+<select name="assigned_to" class="form-control mb-2">
+<option value="">-- Assign Staff --</option>
+{% for s in staff %}<option value="{{ s.id }}" {% if ticket.assigned_to==s.id %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+</select>
+{% endif %}
+<textarea name="resolution" class="form-control mb-2" rows="3" placeholder="Write resolution...">{{ ticket.resolution or '' }}</textarea>
+<button class="btn btn-success">Update</button>
+</form>
+{% endif %}
+</div></div><a href="/dashboard" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

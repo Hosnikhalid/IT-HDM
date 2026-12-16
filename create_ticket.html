@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+<div class="card"><div class="card-body"><h3>Create Ticket</h3>
+<form method="POST">
+<input type="text" name="subject" class="form-control mb-2" placeholder="Subject" required>
+<select name="category" class="form-control mb-2"><option>Hardware</option><option>Software</option><option>Network</option><option>Account</option><option>Other</option></select>
+<select name="priority" class="form-control mb-2"><option>Low</option><option>Medium</option><option>High</option></select>
+<textarea name="description" class="form-control mb-2" rows="4" placeholder="Describe your issue..." required></textarea>
+<button class="btn btn-primary w-100">Submit Ticket</button>
+</form></div></div></div></div>
+{% endblock %}
