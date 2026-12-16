@@ -4,7 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 from datetime import datetime
 
-app = Flask (name,template_folder='.')*
+app = Flask(__name__, template_folder='.')
 app.secret_key = 'helpdesk-secret-key-12345'
 DATABASE = 'helpdesk.db'
 
